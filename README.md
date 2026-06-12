@@ -21,16 +21,17 @@ The code is organized into decoupled modules, reflecting clean code principles a
 ```
 data-engineering-core/
 ├── 📂 ingestion/        # API calls, raw extraction, and external source integrations
-│   └── API_extract_weather.py
+│   ├── api_extract_weather.py
+│   ├── limpeza_dados.ipynb
+│   ├── music_etl_pipeline.py
+│   └── script_etl_kaggle.ipynb
 │
 ├── 📂 validation/       # Enforcing business rules & SOP validations on batch variables
 │   └── extraction_batch_validation.py
 │
-├── 📂 pipelines/        # Structured ETL processes (Extract, Transform, Load)
-│   └── music_etl_pipeline.py
-│
-└── 📂 infrastructure/   # Docker configurations for localized testing databases
-    └── docker-compose.yml
+└── 📂 pipelines/        # Structured ETL processes (Extract, Transform, Load)
+    ├── README.md        # Documentation for the pipelines
+    └── etl_statistics_healthcare.ipynb
 ```
 
 ---
@@ -38,20 +39,19 @@ data-engineering-core/
 ## 🧪 Modules Overview
 
 ### 1. Ingestion (`/ingestion`)
-* **`extract_weather.py`**: A robust integration with the **Open-Meteo REST API** to retrieve historical weather parameters (Precipitation, Temperature).
+* **`api_extract_weather.py`**: A robust integration with the **Open-Meteo REST API** to retrieve historical weather parameters (Precipitation, Temperature).
   * *Concepts:* Error handling, request timeout protection, coordinates configuration, Pandas normalization, and safe local persistence.
+* **`music_etl_pipeline.py`**: A complete simulated in-memory Extract, Transform, Load (ETL) pipeline.
+  * *Concepts:* Standardizing string casing/spacing, parsing composite records, load execution with duplicate prevention, and generating formatted structural reports.
+* **`limpeza_dados.ipynb` & `script_etl_kaggle.ipynb`**: Notebooks for exploration, cleaning, and preprocessing of raw Kaggle datasets.
 
 ### 2. Validation (`/validation`)
 * **`extraction_batch_validation.py`**: A parameter validation interface modeled after industrial resin extraction operating standards (SOPs).
   * *Concepts:* Temperature variance monitoring, nested dictionary search, fail-safe validations, and status flag triggers.
 
 ### 3. Pipelines (`/pipelines`)
-* **`music_etl_pipeline.py`**: A complete simulated in-memory Extract, Transform, Load (ETL) pipeline.
-  * *Concepts:* Standardizing string casing/spacing, parsing composite records, load execution with duplicate prevention, and generating formatted structural reports.
-
-### 4. Infrastructure (`/infrastructure`)
-* **`docker-compose.yml`**: Outlines a localized database ecosystem running a **PostgreSQL** instance coupled with a web-based **pgAdmin 4** management console.
-  * *Concepts:* Database containerization, persistence volumes, port mapping, and isolated dependency linking.
+* **`etl_statistics_healthcare.ipynb`**: Healthcare ETL and statistical analysis notebook that ingests patient records, performs formatting, stay duration calculations, data deduplication, and prints structured demographic stats with Seaborn distribution visualization.
+  * *Concepts:* In-memory data cleansing, time duration computation, float rounding, descriptive statistics, and frequency distribution plotting.
 
 ---
 
@@ -76,7 +76,7 @@ data-engineering-core/
    ```
 4. Run any module directly, for example:
    ```bash
-   python ingestion/extract_weather.py
+   python ingestion/api_extract_weather.py
    ```
 
 ### Spinning Up the Database Infrastructure
